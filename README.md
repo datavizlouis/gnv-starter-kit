@@ -1,10 +1,12 @@
-![GNV logo](gnv_logo.png)
-
-[gamesnightviz.webflow.io](https://gamesnightviz.webflow.io/)
-
 # Welcome to #GamesNightViz - Press Start to Viz
 
 A 124k-title video game masterlist (`GNV Masterlist.xlsx`, 4 sheets) built from a union of four independent data sources, coalesced around IGDB as the identity spine. This document explains where the data comes from, what assumptions and fixes shaped it, exactly which games get in and which don't, and what every column means.
+
+[![PressStart dashboard preview](https://public.tableau.com/static/images/Ga/GamesNightViz-StarterKit2026Version/PressStart/1.png)](https://public.tableau.com/app/profile/louisyu/viz/GamesNightViz-StarterKit2026Version/PressStart)
+
+**[▶ Visit the Tableau Public dashboard](https://public.tableau.com/app/profile/louisyu/viz/GamesNightViz-StarterKit2026Version/PressStart)**
+
+**[▶ Visit the #GamesNightViz blog](https://gamesnightviz.webflow.io/)**
 
 ---
 
