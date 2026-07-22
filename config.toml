@@ -1,0 +1,105 @@
+# GNV Masterlist pipeline configuration (no secrets here — see .env)
+#
+# [discovery] governs the union-of-four-golden-sets design (2026-07-19,
+# archive/UNION_REBUILD_PLAN.md): IGDB is the identity spine (discovery_pool + its
+# gates below); Metacritic/Wikidata/Steam entries IGDB never surfaced at all
+# are admitted separately as their own rows via the residual pipeline
+# (build_residual_pool / process_residuals / admit_residuals in discover.py).
+
+[discovery]
+steam_min_reviews = 100          # inclusion threshold for Steam-only discovery (loosened from 500 2026-07-19)
+min_year = 1950
+enabled_sources = ["igdb", "wikidata", "metacritic", "steam"]
+# IGDB game_type values eligible for a masterlist row:
+# 0=main_game, 1=dlc_addon (conditional, see dlc_* below), 2=expansion,
+# 4=standalone_expansion, 6=episode, 8=remake, 9=remaster, 10=expanded_game
+igdb_categories = [0, 1, 2, 4, 6, 8, 9, 10]
+hltb_search_min = 0.95           # auto-accept threshold for HLTB title-search hits (plus year ±1)
+hltb_review_band_min = 0.80      # below auto-accept but above this -> review queue
+
+# Title-only similarity bar (plain ratio, not token_set_ratio) for the
+# residual wide-year duplicate pass — re-matches survivors against admitted
+# games with the year filter disabled, to catch console/PC release-date skew
+# (e.g. a 2015 console-dated Metacritic page for a game admitted under its
+# 2017 Steam PC date) that the normal ±1 year window would hide. Review-only:
+# a hit is never auto-accepted regardless of score.
+wide_year_dup_title_bar = 0.95
+
+# Residual-cascade review routing (2026-07-19): a title containing any of
+# these (case-insensitive substring) is a probable multi-game repackaging —
+# sent to the residual review CSV ('dup' if it's just an existing games'
+# bundle, 'new' if it's a genuinely standalone bundle release) rather than
+# auto-admitted or auto-excluded.
+bundle_keywords = [
+    "trilogy", "collection", "compilation", "anthology", "double pack",
+    "bundle", "hd collection", " + ",
+]
+
+# dlc_addon (category 1) only ever admits via its OWN quality gate (same
+# metacritic/wikidata/steam/igdb checks as everything else) OR a corroborated
+# time-to-beat estimate below — never a blanket "all DLC" inclusion. IGDB's
+# game_time_to_beats data (HLTB-sourced) is sparse and noisy at low sample
+# counts (a single submission can be wildly inflated), hence dlc_min_submissions.
+dlc_min_hours = 2
+dlc_min_submissions = 2
+# Case-insensitive substring match against the title; any hit forces
+# exclusion regardless of gates (cosmetic content isn't "significant new
+# content" even if it happens to have Steam reviews on the base game's page).
+# Applied both to the dlc_addon pool gate AND to residual-pipeline titles.
+dlc_cosmetic_keywords = [
+    "skin pack", "cosmetic", "outfit pack", "costume pack", "weapon pack",
+    "soundtrack", "artbook", "art book", "digital deluxe upgrade",
+    "emote pack", "voice pack", "outfit bundle", "costume bundle",
+]
+
+[matching]
+auto_accept = 0.92
+auto_reject = 0.60
+min_margin = 0.05                # winner must beat runner-up by this to auto-accept
+weight_title = 0.60
+weight_year = 0.20
+weight_platform = 0.10
+weight_developer = 0.10
+
+[rate_limits]                    # requests per second
+igdb = 3.5
+metacritic = 0.8
+hltb = 2.0                        # bumped from 0.8 2026-07-21 per user request; no verified
+                                  # ceiling for this endpoint -- watch discover_hltb output for
+                                  # climbing error counts and dial back if they appear
+wikidata_sparql = 0.3
+wikidata_api = 2.0        # lighter wbgetentities action-API calls (title -> QID), not SPARQL
+steam_appdetails = 0.6           # ~180/5min, under the ~200/5min ceiling
+steam_appreviews = 2.0           # bumped from 1.0 2026-07-19 to speed up the catalog sweep;
+                                  # unlike appdetails, no verified ceiling for this endpoint --
+                                  # watch the catalog-reviews output for climbing error/retry
+                                  # counts and dial back if they appear
+
+[staleness_days]                 # re-fetch cadence for facts, by game age
+released_lt_1y = 30
+released_1_to_3y = 90
+released_gt_3y = 365
+
+[merge]
+platforms_additive = true        # platform lists only grow across sources/runs
+
+# Suffixes stripped from GAME_TITLE to collapse editions into the base game.
+# Matched case-insensitively at the end of the (already punctuation-normalized) title.
+# Deliberately excludes "remastered" / "remake" — those get their own row.
+[editions]
+suffixes = [
+    "game of the year edition",
+    "goty edition",
+    "goty",
+    "definitive edition",
+    "complete edition",
+    "deluxe edition",
+    "ultimate edition",
+    "enhanced edition",
+    "gold edition",
+    "director's cut",
+    "directors cut",
+    "anniversary edition",
+    "hd edition",
+    "hd",
+]

@@ -1,0 +1,11 @@
+.env
+gnv.db
+gnv.db-wal
+gnv.db-shm
+data/review_queue.csv
+data/backups/
+archive/
+__pycache__/
+*.pyc
+~$*.xlsx
+.impeccable/

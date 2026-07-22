@@ -1,0 +1,6 @@
+pandas
+openpyxl
+requests
+rapidfuzz
+howlongtobeatpy==1.0.22
+python-dotenv
