@@ -1,4 +1,8 @@
-# GNV Games Masterlist
+![GNV logo](gnv_logo.png)
+
+[gamesnightviz.webflow.io](https://gamesnightviz.webflow.io/)
+
+# Welcome to #GamesNightViz - Press Start to Viz
 
 A 124k-title video game masterlist (`GNV Masterlist.xlsx`, 4 sheets) built from a union of four independent data sources, coalesced around IGDB as the identity spine. This document explains where the data comes from, what assumptions and fixes shaped it, exactly which games get in and which don't, and what every column means.
 
