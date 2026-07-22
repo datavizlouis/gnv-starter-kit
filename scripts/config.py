@@ -9,7 +9,7 @@ from pathlib import Path
 from dotenv import dotenv_values
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-CONFIG_PATH = PROJECT_ROOT / "config.toml"
+CONFIG_PATH = Path(__file__).resolve().parent / "config.toml"
 ENV_PATH = PROJECT_ROOT / ".env"
 DB_PATH = PROJECT_ROOT / "gnv.db"
 DATA_DIR = PROJECT_ROOT / "data"

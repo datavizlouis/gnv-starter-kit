@@ -1,7 +1,7 @@
 # GNV Masterlist pipeline configuration (no secrets here — see .env)
 #
 # [discovery] governs the union-of-four-golden-sets design (2026-07-19,
-# archive/UNION_REBUILD_PLAN.md): IGDB is the identity spine (discovery_pool + its
+# ../archive/UNION_REBUILD_PLAN.md): IGDB is the identity spine (discovery_pool + its
 # gates below); Metacritic/Wikidata/Steam entries IGDB never surfaced at all
 # are admitted separately as their own rows via the residual pipeline
 # (build_residual_pool / process_residuals / admit_residuals in discover.py).

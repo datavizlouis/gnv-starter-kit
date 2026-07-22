@@ -4,9 +4,9 @@ A 124k-title video game masterlist (`GNV Masterlist.xlsx`, 4 sheets) built from 
 
 [![PressStart dashboard preview](https://public.tableau.com/static/images/Ga/GamesNightViz-StarterKit2026Version/PressStart/1.png)](https://public.tableau.com/app/profile/louisyu/viz/GamesNightViz-StarterKit2026Version/PressStart)
 
-**[▶ Visit the Tableau Public dashboard](https://public.tableau.com/app/profile/louisyu/viz/GamesNightViz-StarterKit2026Version/PressStart)**
+**[Visit the Tableau Public dashboard](https://public.tableau.com/app/profile/louisyu/viz/GamesNightViz-StarterKit2026Version/PressStart)**
 
-**[▶ Visit the #GamesNightViz blog](https://gamesnightviz.webflow.io/)**
+**[Visit the #GamesNightViz blog](https://gamesnightviz.webflow.io/)**
 
 ---
 
@@ -23,7 +23,7 @@ Every source is a Python fetcher in `scripts/sources/`, writing into its own `st
 | **HowLongToBeat** | `howlongtobeatpy` (live title search) + a third-party Kaggle bulk CSV dump of HLTB's catalog | None | Average completion times (main/main+extra/completionist/all-styles), submission counts, co-op/multiplayer time |
 | **Legacy Excel workbook** | — | — | Retired as of 2026-07-18 as the source of truth; its hand-vetted URL pairs (Metacritic/HLTB/Steam links a human had already verified) were salvaged into a `legacy_links` table and fed in as high-confidence (1.0) crosswalk seeds so that manual work wasn't thrown away |
 
-Every fetcher is rate-limited (`config.toml [rate_limits]`, requests/sec) and resumable — a `fetched_at` timestamp per row means a killed run picks back up without re-fetching completed work. Several fetches (HLTB discovery, the Steam review backfill) support N concurrent worker threads, each with its own rate limiter, while a single thread performs all SQLite writes (sqlite3 connections aren't thread-safe).
+Every fetcher is rate-limited (`scripts/config.toml [rate_limits]`, requests/sec) and resumable — a `fetched_at` timestamp per row means a killed run picks back up without re-fetching completed work. Several fetches (HLTB discovery, the Steam review backfill) support N concurrent worker threads, each with its own rate limiter, while a single thread performs all SQLite writes (sqlite3 connections aren't thread-safe).
 
 ---
 
